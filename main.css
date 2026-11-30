@@ -1,0 +1,174 @@
+/* ============================================================
+   Where in the world? — o'lchamlar Figma (1440px) maketidan olingan
+   Konteyner: 1440 max, yon padding 80 → kontent 1280
+   ============================================================ */
+:root {
+  --bg: hsl(0, 0%, 98%);
+  --elements: hsl(0, 0%, 100%);
+  --text: hsl(200, 15%, 8%);
+  --input: hsl(0, 0%, 52%);
+  --shadow: 0 2px 9px rgba(0, 0, 0, 0.06);
+  --shadow-strong: 0 0 7px rgba(0, 0, 0, 0.29);
+
+  --gutter: 80px;          /* yon padding */
+  --header-h: 80px;
+  --gap: clamp(40px, 5.2vw, 75px); /* kartochkalar orasi (1440 da 75) */
+}
+:root[data-theme="dark"] {
+  --bg: hsl(207, 26%, 17%);
+  --elements: hsl(209, 23%, 22%);
+  --text: hsl(0, 0%, 100%);
+  --input: hsl(0, 0%, 85%);
+  --shadow: 0 2px 9px rgba(0, 0, 0, 0.25);
+  --shadow-strong: 0 0 7px rgba(0, 0, 0, 0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.25s, color 0.25s;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* ---------- Header (balandligi 80) ---------- */
+.header { background: var(--elements); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 10; transition: background 0.25s; }
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
+.header__title { font-size: 24px; font-weight: 800; line-height: 1.2; }
+.theme-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+.theme-toggle svg { fill: none; stroke: currentColor; }
+:root[data-theme="dark"] .theme-toggle svg { fill: currentColor; }
+
+/* Header dan controls gacha 48, pastda 64 */
+.main { padding-top: 48px; padding-bottom: 64px; }
+
+/* ---------- Controls ---------- */
+.controls { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 48px; }
+
+.search {
+  display: flex; align-items: center; gap: 24px;
+  width: 480px; max-width: 100%; height: 56px; padding: 0 32px;
+  background: var(--elements); border-radius: 5px; box-shadow: var(--shadow);
+  color: var(--input);
+}
+.search svg { flex: none; fill: none; stroke: currentColor; }
+.search input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: 0; font-size: 14px; color: var(--text); }
+.search input::placeholder { color: var(--input); }
+.search:focus-within { box-shadow: 0 0 0 2px var(--input); }
+
+.select { position: relative; width: 200px; flex: none; }
+.select__button {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; height: 56px; padding: 0 24px; font-size: 14px; font-weight: 600;
+  background: var(--elements); border-radius: 5px; box-shadow: var(--shadow);
+}
+.select__button svg { fill: none; stroke: currentColor; transition: transform 0.2s; }
+.select.open .select__button svg { transform: rotate(180deg); }
+.select__list {
+  display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 5;
+  list-style: none; padding: 12px 0; background: var(--elements); border-radius: 5px; box-shadow: var(--shadow-strong);
+}
+.select.open .select__list { display: block; }
+.select__option { display: block; width: 100%; height: 28px; text-align: left; padding: 0 24px; font-size: 14px; font-weight: 600; }
+.select__option:hover, .select__option[aria-selected="true"] { background: var(--bg); }
+
+/* ---------- Grid: 4 ustun x 264px, oraliq 75 ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 75px;
+}
+.card {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--elements); border-radius: 5px; box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-strong); }
+.card__flag { width: 100%; aspect-ratio: 264 / 160; object-fit: cover; background: var(--bg); }
+.card__body { padding: 24px 24px 40px; }
+.card__name { font-size: 18px; font-weight: 800; line-height: 24px; margin-bottom: 12px; }
+.card__row { font-size: 14px; line-height: 24px; }
+.card__row b { font-weight: 600; }
+
+/* ---------- Holatlar ---------- */
+.state { text-align: center; padding: 64px 0; font-size: 16px; font-weight: 600; }
+.state button { margin-top: 16px; padding: 8px 24px; background: var(--elements); box-shadow: var(--shadow); border-radius: 4px; font-weight: 600; }
+.spinner { width: 40px; height: 40px; margin: 64px auto; border: 4px solid var(--elements); border-top-color: var(--input); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- Davlat sahifasi ---------- */
+.back {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: 136px; height: 40px; padding: 0 24px;
+  background: var(--elements); border-radius: 4px; box-shadow: var(--shadow-strong); font-size: 16px;
+}
+.back svg { fill: none; stroke: currentColor; }
+.detail { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 120px; align-items: center; margin-top: 80px; }
+.detail__flag { width: 100%; aspect-ratio: 560 / 401; object-fit: cover; border-radius: 6px; box-shadow: var(--shadow); background: var(--elements); }
+.detail__name { font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 23px; }
+.detail__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.detail__col p { font-size: 16px; line-height: 32px; }
+.detail__col b { font-weight: 600; }
+.borders { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 68px; }
+.borders__title { font-size: 16px; font-weight: 600; margin-right: 6px; }
+.borders__list { display: flex; flex-wrap: wrap; gap: 10px; }
+.borders__item { padding: 4px 24px; font-size: 14px; line-height: 24px; background: var(--elements); border-radius: 2px; box-shadow: var(--shadow-strong); }
+.borders__none { font-size: 16px; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1200px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 56px; }
+  .detail { gap: 64px; }
+}
+
+@media (max-width: 900px) {
+  :root { --gutter: 40px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+  .detail { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 56px; }
+  .detail__flag { max-width: 560px; }
+  .borders { margin-top: 40px; }
+}
+
+@media (max-width: 600px) {
+  :root { --gutter: 16px; --header-h: 72px; }
+  .header__title { font-size: 16px; }
+  .theme-toggle { font-size: 12px; }
+  .main { padding-top: 24px; padding-bottom: 40px; }
+
+  .controls { flex-direction: column; align-items: stretch; gap: 40px; margin-bottom: 32px; }
+  .search { width: 100%; height: 48px; padding: 0 24px; gap: 16px; }
+  .select { width: 200px; }
+  .select__button { height: 48px; }
+
+  /* mobil maketdagidek: 264px kartochka, markazda */
+  .grid { grid-template-columns: minmax(0, 264px); justify-content: center; row-gap: 40px; }
+
+  .detail { margin-top: 48px; gap: 40px; }
+  .detail__cols { grid-template-columns: 1fr; gap: 32px; }
+  .detail__name { font-size: 22px; }
+  .detail__col p { font-size: 14px; line-height: 32px; }
+  .borders { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .borders__title { font-size: 16px; }
+}
